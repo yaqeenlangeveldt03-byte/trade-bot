@@ -22,9 +22,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
 
-      - run: pip install -r requirements.txt
+      - name: Install packages
+        run: pip install "yfinance>=0.2.54,<2" "pandas>=2.0,<3" "numpy>=1.26,<3" "requests>=2.31,<3"
 
       - name: Restore bot memory (avoids duplicate alerts)
         uses: actions/cache/restore@v4
@@ -35,9 +35,6 @@ jobs:
 
       - name: Run bot
         env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           ACCOUNT_BALANCE: "1000"
           RISK_PCT: "1"
